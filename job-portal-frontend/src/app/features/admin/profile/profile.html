@@ -1,0 +1,95 @@
+<div class="profile-wrapper">
+  <div class="profile-card">
+    <div class="profile-avatar">{{ adminName | slice:0:1 | uppercase }}</div>
+
+    <div *ngIf="!isEditing" class="profile-card-content">
+      <h2 class="profile-name">{{ adminName }}</h2>
+      <p class="profile-email">{{ adminEmail }}</p>
+      <div class="role-pill">🛡️ ADMIN</div>
+
+      <div class="profile-info">
+        <div class="info-row">
+          <span class="info-label">Full Name</span>
+          <span class="info-value">{{ adminName }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value">{{ adminEmail }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Phone No</span>
+          <span class="info-value">{{ adminPhone }}</span>
+        </div>
+        <div class="info-row" *ngIf="adminCreatedAt">
+          <span class="info-label">Account Created</span>
+          <span class="info-value">{{ adminCreatedAt | date:'mediumDate' }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Last Login</span>
+          <span class="info-value">{{ loginTime }}</span>
+        </div>
+      </div>
+
+      <div class="profile-actions-bottom">
+        <button class="action-btn primary" (click)="toggleEdit()">✏️ Edit Profile</button>
+        <button class="logout-button" (click)="logout()">⏻ Sign Out</button>
+      </div>
+    </div>
+
+    <!-- Edit Form -->
+    <div *ngIf="isEditing" class="profile-edit-form">
+      <h3>Edit My Profile</h3>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="editName" class="form-control" placeholder="Enter full name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" [(ngModel)]="editPhone" class="form-control" placeholder="Enter phone number">
+      </div>
+      <div class="edit-dialog-actions">
+        <button class="action-btn" (click)="toggleEdit()">Cancel</button>
+        <button class="action-btn primary" (click)="saveProfile()" [disabled]="!editName">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Password Card -->
+  <div class="password-card">
+    <div class="password-card-header" (click)="toggleChangePassword()" id="admin-toggle-change-password">
+      <div class="password-card-title">
+        <span class="pwd-icon">🔒</span>
+        <span>Change Password</span>
+      </div>
+      <span class="pwd-chevron" [class.open]="isChangingPassword">▾</span>
+    </div>
+
+    <div *ngIf="isChangingPassword" class="password-form">
+      <div *ngIf="pwdError" class="pwd-error-banner">{{ pwdError }}</div>
+
+      <div class="form-group">
+        <label>Current Password</label>
+        <input id="admin-current-password" type="password" [(ngModel)]="currentPassword"
+          class="form-control" placeholder="Enter your current password">
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <input id="admin-new-password" type="password" [(ngModel)]="newPassword"
+          class="form-control" placeholder="Min 6 characters">
+      </div>
+      <div class="form-group">
+        <label>Confirm New Password</label>
+        <input id="admin-confirm-password" type="password" [(ngModel)]="confirmPassword"
+          class="form-control" placeholder="Re-enter new password">
+      </div>
+
+      <div class="edit-dialog-actions">
+        <button class="action-btn" (click)="toggleChangePassword()">Cancel</button>
+        <button id="admin-save-password" class="action-btn primary" (click)="savePassword()"
+          [disabled]="isSavingPwd || !currentPassword || !newPassword || !confirmPassword">
+          {{ isSavingPwd ? 'Saving...' : '🔐 Update Password' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

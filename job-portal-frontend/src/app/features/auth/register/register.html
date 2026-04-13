@@ -1,0 +1,115 @@
+<div class="auth-container auth-mesh-bg">
+  <div class="auth-card fade-in">
+    <div class="auth-header">
+      <h2>Join JobPortal</h2>
+      <p>Fill in details to find your next career move</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-banner">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      
+      <div class="form-group animate-pulse-subtle">
+        <label for="firstName">First Name</label>
+        <input 
+          id="firstName" 
+          type="text" 
+          class="form-control" 
+          formControlName="firstName" 
+          placeholder=""
+          [class.is-invalid]="registerForm.get('firstName')?.invalid && registerForm.get('firstName')?.touched"
+        >
+      </div>
+
+      <div class="form-group animate-pulse-subtle">
+        <label for="lastName">Last Name</label>
+        <input 
+          id="lastName" 
+          type="text" 
+          class="form-control" 
+          formControlName="lastName" 
+          placeholder=""
+          [class.is-invalid]="registerForm.get('lastName')?.invalid && registerForm.get('lastName')?.touched"
+        >
+      </div>
+
+      <div class="form-group animate-pulse-subtle full-width">
+        <label for="email">Email</label>
+        <input 
+          id="email" 
+          type="email" 
+          class="form-control" 
+          formControlName="email" 
+          placeholder=""
+          [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched"
+        >
+        <div *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" class="field-error">
+          <span *ngIf="registerForm.get('email')?.errors?.['required']">Email is required</span>
+          <span *ngIf="registerForm.get('email')?.errors?.['pattern']">Only @gmail.com addresses are allowed</span>
+        </div>
+      </div>
+
+      <div class="form-group animate-pulse-subtle full-width">
+        <label for="phone">Phone Number</label>
+        <input 
+          id="phone" 
+          type="text" 
+          class="form-control" 
+          formControlName="phone" 
+          placeholder=""
+          [class.is-invalid]="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched"
+        >
+        <div *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched" class="field-error">
+          <span *ngIf="registerForm.get('phone')?.errors?.['required']">Phone is required</span>
+          <span *ngIf="registerForm.get('phone')?.errors?.['pattern']">Must be exactly 10 digits</span>
+        </div>
+      </div>
+
+      <div class="form-group animate-pulse-subtle full-width">
+        <label for="password">Password</label>
+        <input 
+          id="password" 
+          type="password" 
+          class="form-control" 
+          formControlName="password" 
+          placeholder=""
+          [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched"
+        >
+        <div *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" class="field-error">
+          <span *ngIf="registerForm.get('password')?.errors?.['required']">Password is required</span>
+          <span *ngIf="registerForm.get('password')?.errors?.['minlength']">Minimum 6 characters required</span>
+        </div>
+      </div>
+
+      <div class="form-group roles-group full-width">
+        <label>I WANT TO REGISTER AS...</label>
+        <div class="role-cards">
+          <label class="role-card" [class.active]="registerForm.get('role')?.value === 'JOB_SEEKER'">
+            <input type="radio" formControlName="role" value="JOB_SEEKER" class="visually-hidden">
+            <div class="role-icon">🧑‍🎓</div>
+            <span>Job Seeker</span>
+          </label>
+          
+          <label class="role-card" [class.active]="registerForm.get('role')?.value === 'RECRUITER'">
+            <input type="radio" formControlName="role" value="RECRUITER" class="visually-hidden">
+            <div class="role-icon">🏢</div>
+            <span>Recruiter</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="full-width">
+        <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading">
+          <span *ngIf="!isLoading">Create Free Account</span>
+          <span *ngIf="isLoading">Creating account...</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a routerLink="/auth/login">Log in</a>
+    </div>
+  </div>
+</div>

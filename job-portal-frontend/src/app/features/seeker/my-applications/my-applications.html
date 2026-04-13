@@ -1,0 +1,96 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">My Applications</h1>
+    <p class="page-sub">Track the status of all your job applications in one place.</p>
+  </div>
+</div>
+<!-- Filters -->
+<div class="filters-bar">
+  <div class="search-box">
+    <span>Search</span>
+    <input type="text" placeholder="Search by job title or company..." [(ngModel)]="searchText" (input)="applyFilter()">
+  </div>
+  <select [(ngModel)]="filterStatus" (change)="applyFilter()" class="filter-select">
+    <option value="">All Statuses</option>
+    <option value="APPLIED">Applied</option>
+    <option value="UNDER_REVIEW">Under Review</option>
+    <option value="SHORTLISTED">Shortlisted</option>
+    <option value="REJECTED">Rejected</option>
+  </select>
+  <span class="count-badge">{{ filtered.length }} applications</span>
+</div>
+<div *ngIf="isLoading" class="loader-wrap"><div class="loader"></div><p>Loading your applications...</p></div>
+<div *ngIf="!isLoading && filtered.length === 0" class="empty-state">
+  <div class="empty-icon">Inbox</div>
+  <h3>No applications yet</h3>
+  <p>Start applying to jobs you like!</p>
+  <a routerLink="/seeker/jobs" class="action-btn primary">Browse Jobs</a>
+</div>
+<div *ngIf="!isLoading && filtered.length > 0" class="admin-card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>App ID</th>
+        <th>Job Title</th>
+        <th>Company</th>
+        <th>Status</th>
+        <th>Applied</th>
+        <th>Resume</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of paged">
+        <td class="text-muted">{{ a.id }}</td>
+        <td class="font-medium">{{ a.jobTitle || ('Job ' + a.jobId) }}</td>
+        <td class="text-muted">{{ a.company || '-' }}</td>
+        <td><span class="status-badge" [ngClass]="getStatusClass(a.status)">{{ a.status }}</span></td>
+        <td>{{ a.appliedAt | date:'mediumDate' }}</td>
+        <td>
+          <a *ngIf="a.resumeUrl" [href]="a.resumeUrl" target="_blank" class="resume-link">View PDF</a>
+          <span *ngIf="!a.resumeUrl" class="text-muted">-</span>
+        </td>
+        <td>
+          <button class="icon-btn view" (click)="openDetail(a)">Details</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- Pagination Controls -->
+  <div class="pagination-bar">
+    <button class="page-btn prev" (click)="prevPage()" [disabled]="currentPage === 0">
+      <span class="page-btn-icon">&larr;</span>
+      <span>Previous</span>
+    </button>
+    <div class="page-info">
+      <span class="page-label">Page {{ currentPage + 1 }} of {{ totalPages || 1 }}</span>
+      <span class="page-meta">{{ filtered.length }} applications</span>
+    </div>
+    <button class="page-btn next" (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">
+      <span>Next</span>
+      <span class="page-btn-icon">&rarr;</span>
+    </button>
+  </div>
+</div>
+<!-- DETAIL DIALOG -->
+<div class="dialog-backdrop" *ngIf="showDetail" (click)="closeDetail()">
+  <div class="dialog-box" (click)="$event.stopPropagation()" *ngIf="viewingApp">
+    <div class="dialog-header">
+      <h3>Application Details</h3>
+      <button class="close-btn" (click)="closeDetail()">X</button>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-row"><label>App ID</label><span>{{ viewingApp.id }}</span></div>
+      <div class="detail-row"><label>Job Title</label><span class="font-medium">{{ viewingApp.jobTitle || ('Job ' + viewingApp.jobId) }}</span></div>
+      <div class="detail-row"><label>Company</label><span>{{ viewingApp.company || '-' }}</span></div>
+      <div class="detail-row"><label>Email</label><span>{{ viewingApp.applicantEmail || '-' }}</span></div>
+      <div class="detail-row"><label>Status</label><span class="status-badge" [ngClass]="getStatusClass(viewingApp.status)">{{ viewingApp.status }}</span></div>
+      <div class="detail-row"><label>Applied</label><span>{{ viewingApp.appliedAt | date:'long' }}</span></div>
+    </div>
+    <div class="dialog-actions">
+      <a *ngIf="viewingApp.resumeUrl" [href]="viewingApp.resumeUrl" target="_blank" class="action-btn primary">Open Resume</a>
+      <button class="action-btn" (click)="closeDetail()">Close</button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,29 @@
+<div class="landing-container">
+  <div class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="welcome-title">Welcome to <span class="highlight">JobPortal 🚀</span></h1>
+      <p class="hero-subtitle">Connecting talent with top-tier opportunities across the globe.</p>
+      
+      <div class="quote-container">
+        <blockquote class="career-quote">
+          "The only way to do great work is to love what you do. Find your passion, and let us help you find the place to grow it."
+        </blockquote>
+      </div>
+
+      <div class="action-buttons" *ngIf="(user$ | async) === null; else loggedInActions">
+        <a routerLink="/auth/login" class="btn btn-primary btn-lg shine-effect">Sign In to Your Career</a>
+        <a routerLink="/auth/register" class="btn btn-outline-light btn-lg">Join Our Community</a>
+      </div>
+
+      <ng-template #loggedInActions>
+        <div class="action-buttons" *ngIf="user$ | async as user">
+          <a [routerLink]="user.role === 'RECRUITER' ? '/recruiter/home' : (user.role === 'ADMIN' ? '/admin/dashboard' : '/seeker/home')" 
+             class="btn btn-primary btn-lg shine-effect">
+            Go to My Dashboard
+          </a>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

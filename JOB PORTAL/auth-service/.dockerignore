@@ -1,0 +1,9 @@
+.git
+.idea
+.settings
+target
+*.log
+.classpath
+.factorypath
+.project
+.env

@@ -1,0 +1,62 @@
+<div class="seeker-shell" [class.sidebar-collapsed]="!sidebarOpen">
+
+  <!-- DARK SIDEBAR -->
+  <aside class="seeker-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🎓</div>
+      <span class="brand-text">JobPortal <strong>Seeker</strong></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a *ngFor="let item of navItems"
+         [routerLink]="item.route"
+         routerLinkActive="active"
+         class="sidebar-link">
+        <span class="link-icon">{{ item.icon }}</span>
+        <span class="link-label">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar">{{ userName | slice:0:1 | uppercase }}</div>
+      <div class="user-info">
+        <div class="user-name">{{ userName }}</div>
+        <div class="user-badge">JOB SEEKER</div>
+      </div>
+      <button class="logout-btn" (click)="confirmLogout()" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="seeker-content">
+    <header class="seeker-navbar">
+      <button class="menu-toggle" (click)="toggleSidebar()">☰</button>
+      <div class="navbar-title">Job Seeker Portal</div>
+      <div class="navbar-right">
+        <span class="status-dot"></span>
+        <span class="status-text">Looking for Opportunities</span>
+      </div>
+    </header>
+
+    <main class="seeker-page">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+
+<!-- LOGOUT DIALOG -->
+<div class="dialog-backdrop" *ngIf="showLogoutDialog" (click)="cancelLogout()">
+  <div class="dialog-box small fade-in" (click)="$event.stopPropagation()">
+    <div class="dialog-header" style="padding-bottom: 24px;">
+      <div class="dialog-title-wrap">
+        <div class="dialog-icon-box">👋</div>
+        <h3 style="font-size: 1.25rem;">Are you sure you want to logout?</h3>
+      </div>
+      <button class="close-btn" (click)="cancelLogout()">✕</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-outline" (click)="cancelLogout()">No</button>
+      <button class="btn btn-primary" (click)="executeLogout()">Yes</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">User Management</h1>
+    <p class="page-sub">View and remove registered users across the platform.</p>
+  </div>
+  <button class="action-btn primary" (click)="loadUsers()">Refresh</button>
+</div>
+<!-- Filters -->
+<div class="filters-bar">
+  <div class="search-box">
+    <span class="search-icon">Search</span>
+    <input type="text" placeholder="Search by email..." [(ngModel)]="searchEmail" (input)="applyFilter()">
+  </div>
+  <select [(ngModel)]="filterRole" (change)="applyFilter()" class="filter-select">
+    <option value="">All Roles</option>
+    <option value="JOB_SEEKER">Job Seeker</option>
+    <option value="RECRUITER">Recruiter</option>
+    <option value="ADMIN">Admin</option>
+  </select>
+  <span class="count-badge">{{ filtered.length }} users</span>
+</div>
+<!-- Loading -->
+<div *ngIf="isLoading" class="loader-wrap">
+  <div class="loader"></div><p>Loading users...</p>
+</div>
+<!-- Table -->
+<div *ngIf="!isLoading" class="admin-card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Joined</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of filtered">
+        <td class="text-muted">{{ u.id }}</td>
+        <td class="font-medium">{{ u.name }}</td>
+        <td class="text-muted">{{ u.email }}</td>
+        <td>{{ u.phone || '-' }}</td>
+        <td><span class="role-badge role-{{u.role.toLowerCase()}}">{{ u.role }}</span></td>
+        <td>{{ u.createdAt | date:'mediumDate' }}</td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-btn view" (click)="openView(u)" title="View">View</button>
+            <button class="icon-btn del"  (click)="confirmDelete(u.id)" title="Delete">Delete</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="filtered.length === 0">
+        <td colspan="7" class="empty-msg">No users match your filters.</td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- Pagination Controls -->
+  <div class="pagination-bar">
+    <button class="page-btn prev" (click)="prevPage()" [disabled]="currentPage === 0">
+      <span class="page-btn-icon">&larr;</span>
+      <span>Previous</span>
+    </button>
+    <div class="page-info">
+      <span class="page-label">Page {{ currentPage + 1 }} of {{ totalPages || 1 }}</span>
+      <span class="page-meta">{{ totalElements }} total users</span>
+    </div>
+    <button class="page-btn next" (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">
+      <span>Next</span>
+      <span class="page-btn-icon">&rarr;</span>
+    </button>
+  </div>
+</div>
+<!-- VIEW DIALOG -->
+<div class="dialog-backdrop" *ngIf="showViewDialog" (click)="closeView()">
+  <div class="dialog-box" (click)="$event.stopPropagation()" *ngIf="viewingUser">
+    <div class="dialog-header"><h3>User Details</h3><button (click)="closeView()" class="close-btn">X</button></div>
+    <div class="detail-grid">
+      <div class="detail-row"><label>ID</label><span>{{ viewingUser.id }}</span></div>
+      <div class="detail-row"><label>Name</label><span>{{ viewingUser.name }}</span></div>
+      <div class="detail-row"><label>Email</label><span>{{ viewingUser.email }}</span></div>
+      <div class="detail-row"><label>Phone</label><span>{{ viewingUser.phone || '-' }}</span></div>
+      <div class="detail-row"><label>Role</label><span class="role-badge role-{{viewingUser.role.toLowerCase()}}">{{ viewingUser.role }}</span></div>
+      <div class="detail-row"><label>Joined</label><span>{{ viewingUser.createdAt | date:'long' }}</span></div>
+    </div>
+  </div>
+</div>
+<!-- DELETE DIALOG -->
+<div class="dialog-backdrop" *ngIf="showDeleteDialog">
+  <div class="dialog-box small">
+    <div class="dialog-header"><h3>Confirm Deletion</h3></div>
+    <p class="dialog-body-text">This will permanently remove the user and all their data. This action cannot be undone.</p>
+    <div class="dialog-actions">
+      <button class="action-btn" (click)="showDeleteDialog=false">Cancel</button>
+      <button class="action-btn danger" (click)="executeDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+<!-- Toast -->
+<div class="toast" *ngIf="toast">{{ toast }}</div>
+

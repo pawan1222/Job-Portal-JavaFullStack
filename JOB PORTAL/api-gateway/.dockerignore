@@ -1,0 +1,8 @@
+.git
+.idea
+target
+.env
+README.md
+HELP.md
+*.log
+*.class

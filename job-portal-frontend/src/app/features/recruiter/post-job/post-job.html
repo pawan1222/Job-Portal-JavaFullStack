@@ -1,0 +1,87 @@
+<!-- Premium Compact Banner -->
+<div class="app-banner-premium">
+  <div class="banner-content">
+    <div class="banner-tag">RECRUITER PORTAL</div>
+    <h1>Post New Job 🚀</h1>
+    <p>Create a high-impact listing to attract top talent.</p>
+  </div>
+  <div class="banner-decor">💼</div>
+</div>
+
+<div class="form-wrapper-compact">
+  <mat-card class="job-card-premium premium-shadow">
+    <form [formGroup]="postForm" (ngSubmit)="onSubmit()" class="post-form-premium">
+
+      <div class="section-label">
+        <mat-icon>assignment</mat-icon>
+        <span>Job Details</span>
+      </div>
+
+      <div class="form-grid-premium">
+        <!-- Row 1: Title & Company -->
+        <mat-form-field appearance="outline" class="glow-field">
+          <mat-label>Job Title</mat-label>
+          <mat-icon matPrefix>work_outline</mat-icon>
+          <input matInput formControlName="title" placeholder="">
+          <mat-error *ngIf="postForm.get('title')?.hasError('required')">Required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="glow-field">
+          <mat-label>Company</mat-label>
+          <mat-icon matPrefix>business</mat-icon>
+          <input matInput formControlName="companyName" placeholder="">
+          <mat-error *ngIf="postForm.get('companyName')?.hasError('required')">Required</mat-error>
+        </mat-form-field>
+
+        <!-- Row 2: Location, Salary, Experience -->
+        <mat-form-field appearance="outline" class="glow-field">
+          <mat-label>Location</mat-label>
+          <mat-icon matPrefix>place</mat-icon>
+          <input matInput formControlName="location" placeholder="">
+          <mat-error *ngIf="postForm.get('location')?.hasError('required')">Required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="glow-field">
+          <mat-label>Salary (₹)</mat-label>
+          <mat-icon matPrefix>payments</mat-icon>
+          <input matInput type="number" formControlName="salary">
+          <mat-error *ngIf="postForm.get('salary')?.hasError('required')">Required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="glow-field">
+          <mat-label>Exp (Yrs)</mat-label>
+          <mat-icon matPrefix>trending_up</mat-icon>
+          <input matInput type="number" formControlName="experience">
+          <mat-error *ngIf="postForm.get('experience')?.hasError('required')">Required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="glow-field readonly-field">
+          <mat-label>Your Email</mat-label>
+          <mat-icon matPrefix>email</mat-icon>
+          <input matInput type="email" formControlName="recruiterEmail" readonly>
+        </mat-form-field>
+      </div>
+
+      <div class="section-label">
+        <mat-icon>description</mat-icon>
+        <span>Description</span>
+      </div>
+
+      <!-- Compact Description -->
+      <mat-form-field appearance="outline" class="full-width-premium glow-field">
+        <textarea matInput formControlName="description" rows="3"
+          placeholder="Describe the role responsibilities..."></textarea>
+        <mat-error *ngIf="postForm.get('description')?.hasError('required')">Required</mat-error>
+      </mat-form-field>
+
+      <div class="form-actions-premium">
+        <button mat-button type="button" (click)="onReset()" class="reset-btn-premium">Clear</button>
+        <button mat-flat-button class="submit-btn-premium" type="submit" [disabled]="isSubmitting">
+          <mat-icon *ngIf="!isSubmitting">send</mat-icon>
+          <span>{{ isSubmitting ? 'Posting...' : 'Publish Job Listing' }}</span>
+        </button>
+      </div>
+
+    </form>
+  </mat-card>
+</div>

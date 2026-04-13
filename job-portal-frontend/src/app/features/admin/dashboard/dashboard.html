@@ -1,0 +1,121 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Dashboard Overview</h1>
+    <p class="page-sub">Welcome back! Here's what's happening on your platform.</p>
+  </div>
+  <div class="header-actions">
+    <a routerLink="/admin/users" class="action-btn">Manage Users</a>
+    <a routerLink="/admin/jobs" class="action-btn primary">Manage Jobs</a>
+  </div>
+</div>
+
+<!-- Loading -->
+<div *ngIf="isLoading" class="loader-wrap">
+  <div class="loader"></div>
+  <p>Loading dashboard data...</p>
+</div>
+
+<!-- Stats Cards -->
+<div *ngIf="!isLoading" class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon blue">👥</div>
+    <div class="stat-info">
+      <span class="stat-value">{{ stats.totalUsers }}</span>
+      <span class="stat-label">Total Users</span>
+    </div>
+    <a routerLink="/admin/users" class="stat-link">View all →</a>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">💼</div>
+    <div class="stat-info">
+      <span class="stat-value">{{ stats.totalJobs }}</span>
+      <span class="stat-label">Active Jobs</span>
+    </div>
+    <a routerLink="/admin/jobs" class="stat-link">View all →</a>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon orange">📄</div>
+    <div class="stat-info">
+      <span class="stat-value">{{ stats.totalApplications }}</span>
+      <span class="stat-label">Applications</span>
+    </div>
+    <a routerLink="/admin/applications" class="stat-link">View all →</a>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon purple">🏢</div>
+    <div class="stat-info">
+      <span class="stat-value">{{ stats.totalRecruiters }}</span>
+      <span class="stat-label">Recruiters</span>
+    </div>
+    <a [routerLink]="['/admin/users']" [queryParams]="{role: 'RECRUITER'}" class="stat-link">View all →</a>
+  </div>
+</div>
+
+<!-- Tables Row -->
+<div *ngIf="!isLoading" class="tables-grid">
+
+  <!-- Recent Users -->
+  <div class="admin-card">
+    <div class="card-header">
+      <h3>Recent Users</h3>
+      <a routerLink="/admin/users" class="view-all">View All</a>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let u of recentUsers">
+          <td class="font-medium">{{ u.name }}</td>
+          <td class="text-muted">{{ u.email }}</td>
+          <td><span class="role-badge role-{{u.role.toLowerCase()}}">{{ u.role }}</span></td>
+        </tr>
+        <tr *ngIf="recentUsers.length === 0">
+          <td colspan="3" class="empty-msg">No users found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Recent Jobs -->
+  <div class="admin-card">
+    <div class="card-header">
+      <h3>Recent Jobs</h3>
+      <a routerLink="/admin/jobs" class="view-all">View All</a>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Title</th><th>Company</th><th>Salary</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let j of recentJobs">
+          <td class="font-medium">{{ j.title }}</td>
+          <td class="text-muted">{{ j.companyName }}</td>
+          <td>₹{{ j.salary | number }}</td>
+        </tr>
+        <tr *ngIf="recentJobs.length === 0">
+          <td colspan="3" class="empty-msg">No jobs found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Recent Applications -->
+  <div class="admin-card full-width">
+    <div class="card-header">
+      <h3>Recent Applications</h3>
+      <a routerLink="/admin/applications" class="view-all">View All</a>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>App ID</th><th>Applicant</th><th>Job Title</th><th>Status</th><th>Applied</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let a of recentApplications">
+          <td>{{ a.id }}</td>
+          <td class="font-medium text-indigo">{{ a.applicantEmail || a.userId }}</td>
+          <td>{{ a.jobTitle || a.jobId }}</td>
+          <td><span class="status-badge" [ngClass]="getStatusClass(a.status)">{{ a.status }}</span></td>
+          <td>{{ a.appliedAt | date:'mediumDate' }}</td>
+        </tr>
+        <tr *ngIf="recentApplications.length === 0">
+          <td colspan="5" class="empty-msg">No applications found</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

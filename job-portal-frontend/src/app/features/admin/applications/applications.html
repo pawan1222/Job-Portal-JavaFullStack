@@ -1,0 +1,97 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Applications Pool</h1>
+    <p class="page-sub">Global view of all applications submitted across the platform.</p>
+  </div>
+  <button class="action-btn primary" (click)="loadApps()">Refresh</button>
+</div>
+<div class="filters-bar">
+  <select [(ngModel)]="filterStatus" (change)="applyFilter()" class="filter-select">
+    <option value="">All Statuses</option>
+    <option value="PENDING">Pending</option>
+    <option value="REVIEWING">Reviewing</option>
+    <option value="ACCEPTED">Accepted</option>
+    <option value="REJECTED">Rejected</option>
+  </select>
+  <span class="count-badge">{{ filtered.length }} applications</span>
+</div>
+<div *ngIf="isLoading" class="loader-wrap"><div class="loader"></div><p>Loading applications...</p></div>
+<div *ngIf="!isLoading" class="admin-card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>App ID</th><th>Applicant Email</th><th>Job Title</th><th>Status</th><th>Resume</th><th>Applied</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of filtered">
+        <td class="text-muted">{{ a.id }}</td>
+        <td class="font-medium text-indigo">{{ a.applicantEmail || ('User ' + a.userId) }}</td>
+        <td>{{ a.jobTitle || ('Job ' + a.jobId) }}</td>
+        <td><span class="status-badge" [ngClass]="getStatusClass(a.status)">{{ a.status }}</span></td>
+        <td>
+          <a [href]="a.resumeUrl" target="_blank" class="resume-link">View PDF</a>
+        </td>
+        <td>{{ a.appliedAt | date:'mediumDate' }}</td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-btn view" (click)="openView(a)" title="View">View</button>
+            <button class="icon-btn del" (click)="confirmDelete(a.id)" title="Delete">Delete</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="filtered.length === 0">
+        <td colspan="7" class="empty-msg">No applications found.</td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- Pagination Controls -->
+  <div class="pagination-bar">
+    <button class="page-btn prev" (click)="prevPage()" [disabled]="currentPage === 0">
+      <span class="page-btn-icon">&larr;</span>
+      <span>Previous</span>
+    </button>
+    <div class="page-info">
+      <span class="page-label">Page {{ currentPage + 1 }} of {{ totalPages || 1 }}</span>
+      <span class="page-meta">{{ totalElements }} total applications</span>
+    </div>
+    <button class="page-btn next" (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">
+      <span>Next</span>
+      <span class="page-btn-icon">&rarr;</span>
+    </button>
+  </div>
+</div>
+<!-- VIEW DIALOG -->
+<div class="dialog-backdrop" *ngIf="showViewDialog" (click)="closeView()">
+  <div class="dialog-box" (click)="$event.stopPropagation()" *ngIf="viewingApp">
+    <div class="dialog-header"><h3>Application Details</h3><button (click)="closeView()" class="close-btn">X</button></div>
+    <div class="detail-grid">
+      <div class="detail-row"><label>App ID</label><span>{{ viewingApp.id }}</span></div>
+      <div class="detail-row"><label>Applicant</label><span>{{ viewingApp.applicantEmail || ('User ' + viewingApp.userId) }}</span></div>
+      <div class="detail-row"><label>Job Title</label><span>{{ viewingApp.jobTitle || viewingApp.jobId }}</span></div>
+      <div class="detail-row"><label>Status</label><span class="status-badge" [ngClass]="getStatusClass(viewingApp.status)">{{ viewingApp.status }}</span></div>
+      <div class="detail-row"><label>Applied</label><span>{{ viewingApp.appliedAt | date:'long' }}</span></div>
+      <div class="detail-row">
+        <label>Resume</label>
+        <a [href]="viewingApp.resumeUrl" target="_blank" class="resume-link">Open Resume PDF</a>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button class="action-btn danger" (click)="confirmDelete(viewingApp.id); closeView()">Delete Record</button>
+      <button class="action-btn primary" (click)="closeView()">Close</button>
+    </div>
+  </div>
+</div>
+<!-- DELETE DIALOG -->
+<div class="dialog-backdrop" *ngIf="showDeleteDialog">
+  <div class="dialog-box small">
+    <div class="dialog-header"><h3>Delete Application</h3></div>
+    <p class="dialog-body-text">This will permanently remove this application record from the system.</p>
+    <div class="dialog-actions">
+      <button class="action-btn" (click)="showDeleteDialog=false">Cancel</button>
+      <button class="action-btn danger" (click)="executeDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+<div class="toast" *ngIf="toast">{{ toast }}</div>
+

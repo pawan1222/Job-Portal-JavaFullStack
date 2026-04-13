@@ -1,0 +1,133 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Browse Jobs</h1>
+    <p class="page-sub">{{ totalJobs }} opportunities available - find your perfect role.</p>
+  </div>
+  <div class="header-actions">
+    <button class="action-btn" (click)="showFilter = !showFilter">Filters</button>
+    <button class="action-btn primary" (click)="loadJobs()">Refresh</button>
+  </div>
+</div>
+<!-- Filter Panel -->
+<div class="filter-panel" *ngIf="showFilter" [formGroup]="filterForm">
+  <h4 class="filter-title">Search and Filter Jobs</h4>
+  <div class="filter-grid">
+    <div class="filter-field">
+      <label>Job Title</label>
+      <input type="text" placeholder="" formControlName="title" class="form-control">
+    </div>
+    <div class="filter-field">
+      <label>Location</label>
+      <input type="text" placeholder="" formControlName="location" class="form-control">
+    </div>
+    <div class="filter-field">
+      <label>Company</label>
+      <input type="text" placeholder="" formControlName="companyName" class="form-control">
+    </div>
+    <div class="filter-field">
+      <label>Min Salary (Rs)</label>
+      <input type="number" placeholder="" formControlName="minSalary" class="form-control">
+    </div>
+    <div class="filter-field">
+      <label>Max Salary (Rs)</label>
+      <input type="number" placeholder="" formControlName="maxSalary" class="form-control">
+    </div>
+    <div class="filter-field">
+      <label>Min Experience (Yrs)</label>
+      <input type="number" placeholder="" formControlName="minExperience" class="form-control">
+    </div>
+    <div class="filter-field">
+      <label>Max Experience (Yrs)</label>
+      <input type="number" placeholder="" formControlName="maxExperience" class="form-control">
+    </div>
+  </div>
+  <div class="filter-actions">
+    <button class="action-btn" (click)="clearFilter()">Clear</button>
+    <button class="action-btn primary" (click)="searchJobs()">Search Jobs</button>
+  </div>
+</div>
+<!-- Loading -->
+<div *ngIf="isLoading" class="loader-wrap"><div class="loader"></div><p>Loading jobs...</p></div>
+<!-- Empty -->
+<div *ngIf="!isLoading && jobs.length === 0" class="empty-state">
+  <div class="empty-icon">Jobs</div>
+  <h3>No jobs found</h3>
+  <p>Try adjusting your search filters</p>
+  <button class="action-btn primary" (click)="clearFilter()">Reset Filters</button>
+</div>
+<!-- Jobs Grid -->
+<div *ngIf="!isLoading && jobs.length > 0">
+  <div class="jobs-grid">
+    <div class="job-card" *ngFor="let job of jobs">
+      <div class="job-card-header">
+        <div class="company-avatar">{{ job.companyName | slice:0:1 | uppercase }}</div>
+        <div class="job-meta">
+          <h3 class="job-title">{{ job.title }}</h3>
+          <p class="company-name">{{ job.companyName }}</p>
+        </div>
+      </div>
+      <div class="job-tags">
+        <span class="tag">Location {{ job.location }}</span>
+        <span class="tag">Rs {{ job.salary | number }}</span>
+        <span class="tag">{{ job.experience }} yrs exp</span>
+      </div>
+      <p class="job-desc">{{ (job.description || '') | slice:0:100 }}{{ (job.description || '').length > 100 ? '...' : '' }}</p>
+      <div class="job-footer">
+        <span class="posted-date">{{ job.createdAt | date:'mediumDate' }}</span>
+        <div class="card-actions">
+          <button class="card-btn outline" (click)="openDetail(job)">View Details</button>
+          <button *ngIf="!appliedJobIds.has(job.id)" class="card-btn primary" (click)="openApply(job)">Apply Now</button>
+          <button *ngIf="appliedJobIds.has(job.id)" class="card-btn secondary-applied" disabled>Applied</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Pagination Controls -->
+  <div class="pagination-bar">
+    <button class="page-btn prev" (click)="prevPage()" [disabled]="currentPage === 0">
+      <span class="page-btn-icon">&larr;</span>
+      <span>Previous</span>
+    </button>
+    <div class="page-info">
+      <span class="page-label">Page {{ currentPage + 1 }} of {{ totalPages || 1 }}</span>
+      <span class="page-meta">{{ totalJobs }} open roles</span>
+    </div>
+    <button class="page-btn next" (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">
+      <span>Next</span>
+      <span class="page-btn-icon">&rarr;</span>
+    </button>
+  </div>
+</div>
+<!-- JOB DETAIL DIALOG -->
+<div class="dialog-backdrop" *ngIf="showDetail" (click)="closeDetail()">
+  <div class="dialog-box large" (click)="$event.stopPropagation()" *ngIf="selectedJob">
+    <div class="dialog-header">
+      <div>
+        <h2 style="font-size:1.25rem; font-weight:700; color:#0F172A;">{{ selectedJob.title }}</h2>
+        <p style="color:#64748B; font-size:0.875rem;">{{ selectedJob.companyName }} - {{ selectedJob.location }}</p>
+      </div>
+      <button class="close-btn" (click)="closeDetail()">X</button>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-row"><label>Salary</label><span>Rs {{ selectedJob.salary | number }} / year</span></div>
+      <div class="detail-row"><label>Experience</label><span>{{ selectedJob.experience }} years</span></div>
+      <div class="detail-row"><label>Posted</label><span>{{ selectedJob.createdAt | date:'long' }}</span></div>
+    </div>
+    <div class="desc-block">
+      <label>Job Description</label>
+      <p>{{ selectedJob.description }}</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="action-btn" (click)="closeDetail()">Back to Jobs</button>
+      <button *ngIf="!appliedJobIds.has(selectedJob.id)" class="action-btn primary" (click)="openApply(selectedJob)">Apply Now</button>
+      <button *ngIf="appliedJobIds.has(selectedJob.id)" class="action-btn secondary-applied" disabled>Already Applied</button>
+    </div>
+  </div>
+</div>
+<!-- APPLY DIALOG -->
+<app-apply-dialog
+  *ngIf="showApplyDialog && applyingJob"
+  [job]="applyingJob"
+  (closed)="closeApply()">
+</app-apply-dialog>
+

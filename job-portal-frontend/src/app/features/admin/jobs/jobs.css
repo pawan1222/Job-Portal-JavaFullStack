@@ -1,0 +1,20 @@
+@import url('../users/users.css');
+
+.desc-block {
+  padding: 0 24px 20px;
+}
+
+.desc-block label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #94A3B8;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.desc-block p {
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.6;
+}

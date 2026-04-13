@@ -1,0 +1,112 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Recruiter Hub 🎯</h1>
+    <p class="page-sub">Manage your job postings and review candidate applications.</p>
+  </div>
+  <div class="header-actions">
+    <a routerLink="/recruiter/post-job" class="action-btn primary">➕ Post New Job</a>
+    <a routerLink="/recruiter/manage-jobs" class="action-btn">Manage Jobs</a>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loader-wrap"><div class="loader"></div><p>Loading dashboard...</p></div>
+
+<div *ngIf="!isLoading">
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon violet">📄</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.totalJobs }}</span>
+        <span class="stat-label">Jobs Posted</span>
+      </div>
+      <a routerLink="/recruiter/manage-jobs" class="stat-link">Manage →</a>
+    </div>
+    <div class="stat-card clickable" routerLink="/recruiter/applications">
+      <div class="stat-icon blue">👥</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.totalApplicants }}</span>
+        <span class="stat-label">Total Applicants</span>
+      </div>
+      <span class="stat-link">View all →</span>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">💼</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.activeJobs }}</span>
+        <span class="stat-label">Active Jobs</span>
+      </div>
+    </div>
+    <div class="stat-card clickable" routerLink="/recruiter/applications">
+      <div class="stat-icon orange">🏆</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.shortlisted }}</span>
+        <span class="stat-label">Shortlisted</span>
+      </div>
+      <span class="stat-link">View all →</span>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions admin-card">
+    <h3 class="section-title">Quick Links</h3>
+    <div class="actions-wrap">
+      <a routerLink="/recruiter/post-job" class="quick-btn violet-btn">➕ Post Job</a>
+      <a routerLink="/recruiter/manage-jobs" class="quick-btn blue-btn">💼 Manage Postings</a>
+      <a routerLink="/recruiter/applications" class="quick-btn slate-btn">📋 All Applications</a>
+    </div>
+  </div>
+
+  <div class="tables-grid">
+    <!-- Recent Postings -->
+    <div class="admin-card">
+      <div class="card-header">
+        <h3>Recent Postings</h3>
+        <a routerLink="/recruiter/manage-jobs" class="view-all">View All →</a>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table recent-apps-table">
+        <thead><tr><th>Title</th><th>Location</th><th>Salary</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let j of recentJobs">
+            <td class="font-medium">{{ j.title }}</td>
+            <td class="text-muted">{{ j.location }}</td>
+            <td>₹{{ j.salary | number }}</td>
+          </tr>
+          <tr *ngIf="recentJobs.length === 0">
+            <td colspan="3" class="empty-msg">No jobs posted yet.</td>
+          </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Applications -->
+    <div class="admin-card">
+      <div class="card-header">
+        <h3>Recent Applications</h3>
+        <a routerLink="/recruiter/applications" class="view-all">View All →</a>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table recruiter-apps-table">
+        <thead><tr><th>Candidate</th><th>Job Title</th><th class="status-column">Status</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let a of recentApps">
+            <td class="font-medium candidate-cell">{{ a.applicantEmail }}</td>
+            <td class="text-muted job-title-cell">{{ a.jobTitle }}</td>
+            <td class="status-cell">
+              <div class="status-actions">
+                <span class="status-badge" [ngClass]="getStatusClass(a.status)">{{ a.status | uppercase }}</span>
+                <button class="status-icon-btn" (click)="viewDetails(a)" title="View Details">👁️</button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="recentApps.length === 0">
+            <td colspan="3" class="empty-msg">No recent applications.</td>
+          </tr>
+        </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

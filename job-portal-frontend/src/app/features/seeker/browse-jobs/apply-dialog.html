@@ -1,0 +1,63 @@
+<div class="dialog-backdrop" (click)="closed.emit()">
+  <div class="dialog-box" (click)="$event.stopPropagation()">
+    <div class="dialog-header">
+      <div>
+        <h3>Apply for Position</h3>
+        <p class="job-label">{{ job.title }} at {{ job.companyName }}</p>
+      </div>
+      <button class="close-btn" (click)="closed.emit()">✕</button>
+    </div>
+
+    <form [formGroup]="applyForm" (ngSubmit)="submit()" class="apply-form">
+
+      <!-- Job Info Banner -->
+      <div class="apply-job-info">
+        <div class="job-info-icon">💼</div>
+        <div>
+          <div class="apply-job-title">{{ job.title }}</div>
+          <div class="apply-job-sub">📍 {{ job.location }} · Rs {{ job.salary | number }}</div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Your Email *</label>
+        <input type="email" formControlName="applicantEmail" class="form-control" placeholder="you@example.com">
+        <span class="field-error" *ngIf="applyForm.get('applicantEmail')?.touched && applyForm.get('applicantEmail')?.invalid">
+          Please provide a valid @gmail.com address
+        </span>
+      </div>
+
+      <!-- Resume Upload -->
+      <div class="form-group">
+        <label>Upload Resume *</label>
+        <div class="upload-zone" (dragover)="onDragOver($event)" (drop)="onDrop($event)" (click)="fileInput.click()">
+          <div *ngIf="!selectedFileName">
+            <div class="upload-icon">📎</div>
+            <p class="upload-text">Drag & drop your resume here, or <span class="upload-link">click to browse</span></p>
+            <p class="upload-hint">PDF, DOC, DOCX accepted</p>
+          </div>
+          <div *ngIf="selectedFileName" class="file-selected">
+            <span class="file-icon">✅</span>
+            <span class="file-name">{{ selectedFileName }}</span>
+            <span class="file-change">Change</span>
+          </div>
+          <input #fileInput type="file" accept=".pdf,.doc,.docx" style="display:none" (change)="onFileChange($event)">
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="dialog-actions">
+        <button type="button" class="action-btn" (click)="closed.emit()">Cancel</button>
+        <button type="submit" class="action-btn primary"
+          [disabled]="applyForm.invalid || !selectedFile || isLoading">
+          <span *ngIf="!isLoading">Submit Application</span>
+          <span *ngIf="isLoading" class="spinner-inline">⏳ Submitting...</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Toast -->
+    <div class="inline-toast" *ngIf="toast" [class.toast-error]="toastType === 'error'">{{ toast }}</div>
+  </div>
+</div>

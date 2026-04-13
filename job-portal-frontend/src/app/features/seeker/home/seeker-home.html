@@ -1,0 +1,105 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Welcome back! 👋</h1>
+    <p class="page-sub">Here's your job search overview. Keep exploring!</p>
+  </div>
+  <div class="header-actions">
+    <a routerLink="/seeker/jobs" class="action-btn">Browse Jobs</a>
+    <a routerLink="/seeker/applications" class="action-btn primary">My Applications</a>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="loader-wrap"><div class="loader"></div><p>Loading your dashboard...</p></div>
+
+<div *ngIf="!isLoading">
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon teal">💼</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.totalJobs }}</span>
+        <span class="stat-label">Jobs Available</span>
+      </div>
+      <a routerLink="/seeker/jobs" class="stat-link">Browse →</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">📄</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.myApplications }}</span>
+        <span class="stat-label">My Applications</span>
+      </div>
+      <a routerLink="/seeker/applications" class="stat-link">View →</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">✅</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.shortlisted }}</span>
+        <span class="stat-label">Shortlisted</span>
+      </div>
+      <a routerLink="/seeker/applications" class="stat-link">View →</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange">🔍</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ stats.underReview }}</span>
+        <span class="stat-label">Under Review</span>
+      </div>
+      <a routerLink="/seeker/applications" class="stat-link">View →</a>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions admin-card">
+    <h3 class="section-title">Quick Actions</h3>
+    <div class="actions-wrap">
+      <a routerLink="/seeker/jobs" class="quick-btn teal-btn">🔍 Browse All Jobs</a>
+      <a routerLink="/seeker/applications" class="quick-btn blue-btn">📄 My Applications</a>
+      <a routerLink="/seeker/profile" class="quick-btn slate-btn">👤 My Profile</a>
+    </div>
+  </div>
+
+  <div class="tables-grid">
+    <!-- Recent Jobs -->
+    <div class="admin-card">
+      <div class="card-header">
+        <h3>Recent Job Listings</h3>
+        <a routerLink="/seeker/jobs" class="view-all">Browse All →</a>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Title</th><th>Company</th><th>Location</th><th>Salary</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let j of recentJobs">
+            <td class="font-medium">{{ j.title }}</td>
+            <td class="text-muted">{{ j.companyName }}</td>
+            <td>{{ j.location }}</td>
+            <td>₹{{ j.salary | number }}</td>
+          </tr>
+          <tr *ngIf="recentJobs.length === 0">
+            <td colspan="4" class="empty-msg">No jobs available yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Recent Applications -->
+    <div class="admin-card">
+      <div class="card-header">
+        <h3>My Recent Applications</h3>
+        <a routerLink="/seeker/applications" class="view-all">View All →</a>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Job Title</th><th>Company</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let a of recentApps">
+            <td class="font-medium">{{ a.jobTitle || ('Job ' + a.jobId) }}</td>
+            <td class="text-muted">{{ a.company || '—' }}</td>
+            <td><span class="status-badge" [ngClass]="getStatusClass(a.status)">{{ a.status }}</span></td>
+          </tr>
+          <tr *ngIf="recentApps.length === 0">
+            <td colspan="3" class="empty-msg">No applications yet. Start applying!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

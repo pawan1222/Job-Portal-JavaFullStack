@@ -1,0 +1,32 @@
+@import url('../home/seeker-home.css');
+
+.filters-bar { display: flex; gap: 12px; margin-bottom: 20px; align-items: center; flex-wrap: wrap; }
+.search-box { display: flex; align-items: center; background: white; border: 1px solid #E2E8F0; border-radius: 8px; padding: 0 12px; gap: 8px; flex: 1; min-width: 220px; }
+.search-box input { border: none; outline: none; padding: 10px 0; font-size: 0.875rem; width: 100%; font-family: inherit; }
+
+.filter-select { padding: 10px 14px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 0.875rem; background: white; font-family: inherit; cursor: pointer; }
+
+.count-badge { font-size: 0.8rem; color: #64748B; font-weight: 500; background: white; border: 1px solid #E2E8F0; padding: 6px 14px; border-radius: 20px; }
+
+.empty-state { text-align: center; padding: 80px 20px; }
+.empty-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.empty-state h3 { font-size: 1.25rem; color: #1E293B; margin-bottom: 8px; }
+.empty-state p  { color: #64748B; margin-bottom: 20px; }
+
+.icon-btn { background: none; border: 1px solid #E2E8F0; border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.icon-btn.view:hover { background: #E0F2FE; border-color: #BAE6FD; }
+
+.resume-link { color: #0891B2; text-decoration: none; font-size: 0.875rem; font-weight: 500; }
+.resume-link:hover { text-decoration: underline; }
+
+.dialog-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+.dialog-box { background: white; border-radius: 16px; width: 100%; max-width: 480px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); overflow: hidden; }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #F1F5F9; }
+.dialog-header h3 { font-size: 1.1rem; font-weight: 700; color: #0F172A; }
+.close-btn { background: none; border: none; font-size: 1rem; color: #64748B; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
+.close-btn:hover { background: #F1F5F9; }
+.detail-grid { padding: 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+.detail-row { display: flex; gap: 12px; align-items: center; }
+.detail-row label { width: 80px; font-size: 0.78rem; font-weight: 600; color: #94A3B8; text-transform: uppercase; }
+.detail-row span { font-size: 0.875rem; color: #1E293B; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #F1F5F9; }

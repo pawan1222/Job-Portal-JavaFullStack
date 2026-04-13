@@ -1,0 +1,96 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Jobs Management</h1>
+    <p class="page-sub">Monitor and moderate all job postings on the platform.</p>
+  </div>
+  <button class="action-btn primary" (click)="loadJobs()">Refresh</button>
+</div>
+<div class="filters-bar">
+  <div class="search-box">
+    <span>Search</span>
+    <input type="text" placeholder="Search by title or company..." [(ngModel)]="searchText" (input)="applyFilter()">
+  </div>
+  <span class="count-badge">{{ filtered.length }} jobs</span>
+</div>
+<div *ngIf="isLoading" class="loader-wrap"><div class="loader"></div><p>Loading jobs...</p></div>
+<div *ngIf="!isLoading" class="admin-card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th><th>Title</th><th>Company</th><th>Location</th><th>Salary</th><th>Exp (Yrs)</th><th>Posted</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let j of filtered">
+        <td class="text-muted">{{ j.id }}</td>
+        <td class="font-medium">{{ j.title }}</td>
+        <td>{{ j.companyName }}</td>
+        <td>{{ j.location }}</td>
+        <td>Rs {{ j.salary | number }}</td>
+        <td>{{ j.experience }} yrs</td>
+        <td>{{ j.createdAt | date:'mediumDate' }}</td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-btn view" (click)="openView(j)" title="View">View</button>
+            <button class="icon-btn del" (click)="confirmDelete(j.id)" title="Takedown">Delete</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="filtered.length === 0">
+        <td colspan="8" class="empty-msg">No jobs match your search.</td>
+      </tr>
+    </tbody>
+  </table>
+  <!-- Pagination Controls -->
+  <div class="pagination-bar">
+    <button class="page-btn prev" (click)="prevPage()" [disabled]="currentPage === 0">
+      <span class="page-btn-icon">&larr;</span>
+      <span>Previous</span>
+    </button>
+    <div class="page-info">
+      <span class="page-label">Page {{ currentPage + 1 }} of {{ totalPages || 1 }}</span>
+      <span class="page-meta">{{ totalElements }} total jobs</span>
+    </div>
+    <button class="page-btn next" (click)="nextPage()" [disabled]="currentPage >= totalPages - 1">
+      <span>Next</span>
+      <span class="page-btn-icon">&rarr;</span>
+    </button>
+  </div>
+</div>
+<!-- VIEW DIALOG -->
+<div class="dialog-backdrop" *ngIf="showViewDialog" (click)="closeView()">
+  <div class="dialog-box" (click)="$event.stopPropagation()" *ngIf="viewingJob">
+    <div class="dialog-header"><h3>Job Details</h3><button (click)="closeView()" class="close-btn">X</button></div>
+    <div class="detail-grid">
+      <div class="detail-row"><label>Job ID</label><span>{{ viewingJob.id }}</span></div>
+      <div class="detail-row"><label>Title</label><span class="font-medium">{{ viewingJob.title }}</span></div>
+      <div class="detail-row"><label>Company</label><span>{{ viewingJob.companyName }}</span></div>
+      <div class="detail-row"><label>Location</label><span>{{ viewingJob.location }}</span></div>
+      <div class="detail-row"><label>Salary</label><span>Rs {{ viewingJob.salary | number }}</span></div>
+      <div class="detail-row"><label>Experience</label><span>{{ viewingJob.experience }} years</span></div>
+      <div class="detail-row"><label>Recruiter</label><span>{{ viewingJob.recruiterEmail || ('ID: ' + viewingJob.recruiterId) }}</span></div>
+      <div class="detail-row"><label>Posted</label><span>{{ viewingJob.createdAt | date:'long' }}</span></div>
+    </div>
+    <div class="desc-block">
+      <label>Description</label>
+      <p>{{ viewingJob.description }}</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="action-btn danger" (click)="confirmDelete(viewingJob.id); closeView()">Takedown Job</button>
+      <button class="action-btn primary" (click)="closeView()">Close</button>
+    </div>
+  </div>
+</div>
+<!-- DELETE DIALOG -->
+<div class="dialog-backdrop" *ngIf="showDeleteDialog">
+  <div class="dialog-box small">
+    <div class="dialog-header"><h3>Remove Job Posting</h3></div>
+    <p class="dialog-body-text">This will permanently remove this job posting and all associated applications. This action cannot be undone.</p>
+    <div class="dialog-actions">
+      <button class="action-btn" (click)="showDeleteDialog=false">Cancel</button>
+      <button class="action-btn danger" (click)="executeDelete()">Yes, Remove</button>
+    </div>
+  </div>
+</div>
+<div class="toast" *ngIf="toast">{{ toast }}</div>
+

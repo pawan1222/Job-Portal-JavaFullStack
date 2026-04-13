@@ -1,0 +1,128 @@
+<!-- Gradient Banner -->
+<div class="app-banner">
+  <div>
+    <h1>All Applications 📋</h1>
+    <p>View and manage all candidate applications across your job postings.</p>
+  </div>
+  <div class="banner-stats">
+    <div class="banner-stat">
+      <div class="num">{{ applications.length }}</div>
+      <div class="lbl">Total</div>
+    </div>
+    <div class="banner-stat">
+      <div class="num">{{ countByStatus('SHORTLISTED') }}</div>
+      <div class="lbl">Shortlisted</div>
+    </div>
+    <div class="banner-stat">
+      <div class="num">{{ countByStatus('INTERVIEW_SCHEDULED') }}</div>
+      <div class="lbl">Interviews</div>
+    </div>
+    <div class="banner-stat">
+      <div class="num">{{ countByStatus('OFFERED') }}</div>
+      <div class="lbl">Offered</div>
+    </div>
+  </div>
+</div>
+
+<div class="filters-bar">
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" placeholder="Search by candidate email or job title..." [(ngModel)]="searchText" (input)="applyFilter()">
+  </div>
+  <select [(ngModel)]="filterStatus" (change)="applyFilter()" class="filter-select">
+    <option value="">All Statuses</option>
+    <option value="APPLIED">Applied</option>
+    <option value="UNDER_REVIEW">Under Review</option>
+    <option value="SHORTLISTED">Shortlisted</option>
+    <option value="INTERVIEW_SCHEDULED">Interview Scheduled</option>
+    <option value="OFFERED">Offered</option>
+    <option value="REJECTED">Rejected</option>
+  </select>
+  <span class="count-badge">{{ filtered.length }} applications</span>
+</div>
+
+<div *ngIf="isLoading" class="loader-wrap"><div class="loader"></div><p>Loading applications...</p></div>
+
+<div *ngIf="!isLoading && applications.length === 0" class="empty-state">
+  <div class="empty-icon">📭</div>
+  <h3>No Applications Yet</h3>
+  <p>Post jobs and start attracting candidates.</p>
+</div>
+
+<div *ngIf="!isLoading && applications.length > 0" class="admin-card table-container">
+  <table mat-table [dataSource]="filtered" class="full-width-table">
+
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef> App ID </th>
+      <td mat-cell *matCellDef="let app" class="text-muted"> {{ app.id }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="applicantEmail">
+      <th mat-header-cell *matHeaderCellDef> Candidate </th>
+      <td mat-cell *matCellDef="let app" class="font-medium"> {{ app.applicantEmail || ('User ' + app.userId) }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="jobTitle">
+      <th mat-header-cell *matHeaderCellDef> Job Title </th>
+      <td mat-cell *matCellDef="let app"> {{ app.jobTitle || ('Job ' + app.jobId) }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Status </th>
+      <td mat-cell *matCellDef="let app">
+        <span class="status-badge" [ngClass]="getStatusClass(app.status)">{{ app.status }}</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="appliedAt">
+      <th mat-header-cell *matHeaderCellDef> Date Applied </th>
+      <td mat-cell *matCellDef="let app" class="text-muted"> {{ app.appliedAt | date:'mediumDate' }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="resume">
+      <th mat-header-cell *matHeaderCellDef> Resume </th>
+      <td mat-cell *matCellDef="let app">
+        <a *ngIf="app.resumeUrl" [href]="app.resumeUrl" target="_blank" class="violet-link">Open PDF</a>
+        <span *ngIf="!app.resumeUrl" class="text-muted">—</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let app">
+        <div class="actions-group">
+          <button class="status-btn view" (click)="viewDetails(app)">Details</button>
+
+          <ng-container *ngIf="canMoveToUnderReview(app)">
+            <button class="status-btn update" style="background:#fef3c7; color:#d97706; border-color:#fde68a;" (click)="moveToUnderReview(app)">Review</button>
+          </ng-container>
+
+          <ng-container *ngIf="canShortlist(app)">
+            <button class="status-btn update" style="background:#dcfce7; color:#16a34a; border-color:#bbf7d0;" (click)="moveToShortlist(app)">Shortlist</button>
+          </ng-container>
+
+          <ng-container *ngIf="canScheduleInterview(app)">
+            <button class="status-btn update" style="background:#e0e7ff; color:#4338ca; border-color:#c7d2fe;" (click)="scheduleInterview(app)">Schedule Interview</button>
+          </ng-container>
+
+          <ng-container *ngIf="canOffer(app)">
+            <button class="status-btn update" style="background:#d1fae5; color:#059669; border-color:#a7f3d0;" (click)="offerCandidate(app)">Send Offer</button>
+          </ng-container>
+
+          <ng-container *ngIf="canReject(app)">
+            <button class="status-btn update" style="background:#fee2e2; color:#dc2626; border-color:#fecaca;" (click)="rejectCandidate(app)">Reject</button>
+          </ng-container>
+        </div>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="interactive-row"></tr>
+  </table>
+
+  <div *ngIf="filtered.length === 0 && applications.length > 0" class="empty-msg">
+    No applications match your search filters.
+  </div>
+
+  <mat-paginator [pageSizeOptions]="[10, 20, 50]" showFirstLastButtons></mat-paginator>
+</div>

@@ -1,0 +1,27 @@
+<header class="navbar">
+  <div class="container navbar-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">💼</span>
+      JobPortal <span style="font-size: 1.2rem;">🚀</span>
+    </a>
+    
+    <nav class="nav-links">
+      <!-- Public navigation links removed as per user request -->
+    </nav>
+
+    <div class="auth-buttons" *ngIf="(user$ | async) === null; else loggedIn">
+      <a routerLink="/auth/login" class="btn btn-outline">Log in</a>
+      <a routerLink="/auth/register" class="btn btn-primary">Sign up</a>
+    </div>
+
+    <ng-template #loggedIn>
+      <div class="auth-buttons logged-in-menu" *ngIf="user$ | async as user">
+        <a *ngIf="user.role === 'JOB_SEEKER'" routerLink="/seeker/home" class="nav-link">My Dashboard</a>
+        <a *ngIf="user.role === 'RECRUITER'" routerLink="/recruiter/home" class="nav-link">My Dashboard</a>
+        <a *ngIf="user.role === 'ADMIN'" routerLink="/admin/dashboard" class="nav-link admin-link">🛡️ Admin Console</a>
+        
+        <button (click)="logout()" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.875rem;">Log out</button>
+      </div>
+    </ng-template>
+  </div>
+</header>

@@ -1,0 +1,60 @@
+@import url('../browse-jobs/browse-jobs.css');
+
+.dialog-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1100; padding: 20px; }
+.dialog-box { background: white; border-radius: 18px; width: 100%; max-width: 520px; box-shadow: 0 24px 64px rgba(0,0,0,0.22); overflow: hidden; }
+
+.dialog-header { padding: 22px 24px; border-bottom: 1px solid #F1F5F9; display: flex; justify-content: space-between; align-items: flex-start; }
+.dialog-header h3 { font-size: 1.1rem; font-weight: 700; color: #0F172A; margin-bottom: 4px; }
+.job-label { font-size: 0.825rem; color: #64748B; }
+.close-btn { background: none; border: none; font-size: 1rem; color: #64748B; cursor: pointer; padding: 4px 8px; border-radius: 4px; }
+.close-btn:hover { background: #F1F5F9; }
+
+.apply-form { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+.apply-job-info { display: flex; align-items: center; gap: 12px; padding: 14px; background: #F0FDFA; border-radius: 10px; border: 1px solid #CCFBF1; }
+.job-info-icon { font-size: 1.5rem; }
+.apply-job-title { font-weight: 700; color: #0F172A; font-size: 0.95rem; }
+.apply-job-sub { font-size: 0.8rem; color: #64748B; margin-top: 2px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.8rem; font-weight: 600; color: #475569; }
+.form-control { padding: 10px 14px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 0.875rem; font-family: inherit; outline: none; }
+.form-control:focus { border-color: #0891B2; box-shadow: 0 0 0 3px rgba(8,145,178,0.1); }
+.field-error { font-size: 0.75rem; color: #DC2626; }
+
+/* Upload Zone */
+.upload-zone {
+  border: 2px dashed #CBD5E1;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #FAFAFA;
+}
+
+.upload-zone:hover {
+  border-color: #0891B2;
+  background: #F0FDFA;
+}
+
+.upload-icon { font-size: 2rem; margin-bottom: 10px; }
+.upload-text { font-size: 0.875rem; color: #64748B; margin-bottom: 6px; }
+.upload-link { color: #0891B2; font-weight: 600; }
+.upload-hint { font-size: 0.75rem; color: #94A3B8; }
+
+.file-selected { display: flex; align-items: center; gap: 10px; justify-content: center; }
+.file-icon { font-size: 1.2rem; }
+.file-name { font-size: 0.875rem; font-weight: 600; color: #1E293B; }
+.file-change { font-size: 0.75rem; color: #0891B2; cursor: pointer; }
+
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #F1F5F9; padding-top: 16px; }
+
+.action-btn { padding: 10px 20px; border-radius: 8px; font-size: 0.875rem; font-weight: 600; border: 1px solid #E2E8F0; color: #475569; background: white; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.action-btn:hover { background: #F8FAFC; }
+.action-btn.primary { background: #0891B2; color: white; border-color: #0891B2; }
+.action-btn.primary:hover { background: #0E7490; }
+.action-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.inline-toast { background: #0F172A; color: white; padding: 12px 20px; font-size: 0.875rem; font-weight: 500; text-align: center; }
+.inline-toast.toast-error { background: #DC2626; }
